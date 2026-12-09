@@ -19,8 +19,9 @@
 
 const STEP_MS = 15 * 60_000;
 // The final window has 288 steps (indices 0..287). An order decided at step i fills at step i+1's open, and an order
-// decided on the last step never fills. Buying at step 283 leaves the position held for about 4 steps (1 hour).
-const BUY_STEP = 283;
+// decided on the last step never fills. Buying at step 285 fills at step 286's open, so the position is held for
+// about 2 steps (30 minutes) before the closing sale; one retry at step 286 still fills at step 287, the last.
+const BUY_STEP = 285;
 const RETRY_LAST_STEP = 286;
 const BUY_PCT = 20;
 const HOLD = { action: 'hold' } as const;
